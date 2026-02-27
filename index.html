@@ -3,166 +3,213 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Valentine 💖</title>
+<title>Happy Birthday My Love ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Pacifico&display=swap" rel="stylesheet">
 
 <style>
-*{ box-sizing:border-box; }
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+.romantic-text{
+    margin-top:15px;
+    font-size:16px;
+    line-height:1.9;
+    direction:rtl;
+    text-align:right;
+    font-weight:500;
+    color:#444;
+    opacity:0;
+    filter:blur(5px);
+    transition:1.5s ease;
+}
+
+.cursor{
+    display:inline-block;
+    width:8px;
+    background:#ff4b7d;
+    margin-right:3px;
+    animation:blink 1s infinite;
+}
+
+@keyframes blink{
+    0%,100%{opacity:1;}
+    50%{opacity:0;}
+}
 
 body{
-    margin:0;
-    font-family: 'Segoe UI', sans-serif;
-    background: linear-gradient(135deg,#ff9a9e,#fad0c4);
     min-height:100vh;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
     display:flex;
     justify-content:center;
     align-items:center;
-    padding:20px;
-}
-
-.card{
-    width:100%;
-    max-width:420px;
-    background:white;
-    padding:25px 20px;
-    border-radius:25px;
     text-align:center;
-    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    overflow-x:hidden; /* فقط منع السكرول الأفقي */
+    overflow-y:auto;   /* السماح بالنزول للأسفل */
+    padding:20px 0;
+}
+.container{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 40px rgba(0,0,0,0.2);
+    max-width:500px;
+    width:90%;
+    position:relative;
+    z-index:2;
+    animation:fadeIn 2s ease-in-out;
+    margin:auto;
 }
 
 h1{
-    color:#ff4d6d;
-    font-size:26px;
+    font-family:'Pacifico', cursive;
+    color:#ff4b7d;
+    font-size:2.5rem;
 }
 
 p{
+    margin:20px 0;
     color:#555;
-    font-size:18px;
 }
 
 button{
-    width:100%;
+    padding:12px 25px;
     border:none;
-    padding:14px;
-    margin-top:10px;
-    border-radius:20px;
-    font-size:18px;
+    border-radius:25px;
+    background:#ff4b7d;
+    color:white;
+    font-size:16px;
     cursor:pointer;
+    transition:0.3s;
 }
 
-#yes{ background:#ff4d6d; color:white; }
-#no{ background:#eee; }
+button:hover{
+    background:#ff1f60;
+    transform:scale(1.1);
+}
 
-#result{
+.hidden-message{
     margin-top:20px;
     display:none;
+    animation:fadeIn 1.5s ease forwards;
 }
 
-/* Image animation */
-#result img{
+img{
     width:100%;
-    border-radius:20px;
+    border-radius:15px;
     margin-top:15px;
-
-    opacity:0;
-    transform: scale(0.7);
 }
 
-/* Animation class */
-.showImage{
-    animation: zoomFade 1.2s ease forwards;
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
 }
 
-@keyframes zoomFade{
-    0%{
-        opacity:0;
-        transform:scale(0.7);
-    }
-    100%{
-        opacity:1;
-        transform:scale(1);
-    }
-}
-
-#loveText{
-    margin-top:15px;
-    font-size:18px;
-    color:#ff4d6d;
-    line-height:1.6;
-}
-
-/* Hearts */
+/* Floating Hearts */
 .heart{
-    position:fixed;
-    color:#ff4d6d;
-    animation: float 6s linear infinite;
+    position:absolute;
+    color:rgba(255,255,255,0.7);
+    font-size:20px;
+    animation:float 6s linear infinite;
 }
 
 @keyframes float{
-    from{ transform: translateY(0); opacity:1; }
-    to{ transform: translateY(-800px); opacity:0; }
+    0%{transform:translateY(100vh) scale(0.5);}
+    100%{transform:translateY(-10vh) scale(1.2);}
+}
+
+/* Responsive */
+@media(max-width:480px){
+    h1{font-size:1.8rem;}
+    .container{padding:20px;}
 }
 </style>
 </head>
 
 <body>
 
-<div class="card">
-    <h1>Happy Valentine's Day 💖</h1>
-    <p>Tu veux être mon/ma Valentine ?</p>
+<div class="container">
+    <h1>Happy Birthday My Love 🎂❤️</h1>
+    <p>Today is the most special day because the most beautiful soul was born 💕</p>
 
-    <button id="yes">Oui ❤️</button>
-    <button id="no">Non 😢</button>
+    <button onclick="showSurprise()">Click for a Surprise 🎁</button>
 
-    <div id="result">
-        <img id="loveImg" src="love.jpg" alt="Love Photo">
-        <div id="loveText">
-            أحبك أكثر مما تستطيع الكلمات وصفه،  
-            وجودك في حياتي هو أجمل هدية من الله،  
-            وأتمنى أن نبقى معاً إلى الأبد ❤️
-        </div>
+    <div class="hidden-message" id="surprise">
+        <p>
+        Mon amour ❤️  
+        Tu es la plus belle chose qui me soit arrivée.  
+        Je te souhaite une vie pleine de bonheur, de réussite et d’amour.  
+        Je t’aime plus que tout 💖✨
+        </p>
+        <img src="img.jpeg" alt="Romantic">
+        <p id="arabicMessage" class="romantic-text"></p>
     </div>
 </div>
 
+<audio id="music" autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+</audio>
+
 <script>
+    const text = `حبيبتي الغالية ❤️
+    
+    أعتذر منك بصدق لأنني نسيت تاريخ عيد ميلادك.
+    ربما كانت الضغوط النفسية هي السبب، لكن هذا ليس عذراً أمام قلبك الجميل.
+    لم يكن ذلك عن قصد أبداً، فأنت أغلى ما في حياتي.
+    سامحيني من أعماق قلبي.
+    
+    أحبك اليوم وغداً وكل يوم إلى الأبد ❤️✨`;
+    
+    let i = 0;
+    let isTyping = false; // يمنع التكرار
+    const speed = 45;
+    
+    function typeWriter() {
+    const message = document.getElementById("arabicMessage");
 
-const yesBtn = document.getElementById("yes");
-const noBtn = document.getElementById("no");
-const result = document.getElementById("result");
-const img = document.getElementById("loveImg");
+    // 🔥 إظهار النص عند بداية الكتابة
+    if (i === 0) {
+        message.style.opacity = "1";
+        message.style.filter = "blur(0)";
+    }
 
-/* YES CLICK */
-yesBtn.onclick = () => {
-    result.style.display = "block";
+    if (i < text.length) {
 
-    setTimeout(()=>{
-        img.classList.add("showImage");
-    },100);
-};
+        if (text[i] === "\n") {
+            message.innerHTML += "<br>";
+        } else {
+            message.innerHTML += text[i];
+        }
 
-/* NO ESCAPE */
-noBtn.onmouseover = () => {
-    const x = Math.random()*200 - 100;
-    const y = Math.random()*200 - 100;
-    noBtn.style.transform = `translate(${x}px,${y}px)`;
-};
+        i++;
 
-/* Hearts */
-function createHeart(){
-    const heart = document.createElement("div");
-    heart.classList.add("heart");
-    heart.innerHTML = "❤️";
+        window.scrollTo({
+            top: document.body.scrollHeight,
+            behavior: "smooth"
+        });
 
-    heart.style.left = Math.random()*window.innerWidth + "px";
-    heart.style.bottom = "-20px";
-    heart.style.fontSize = (Math.random()*25 + 15) + "px";
-
-    document.body.appendChild(heart);
-    setTimeout(()=> heart.remove(),6000);
+        setTimeout(typeWriter, speed);
+    } else {
+        isTyping = false;
+    }
 }
-
-setInterval(createHeart,500);
-
-</script>
+    
+    function showSurprise(){
+        const surprise = document.getElementById("surprise");
+    
+        surprise.style.display = "block";
+    
+        if (!isTyping) {
+            isTyping = true;
+            i = 0; // إعادة تعيين
+            document.getElementById("arabicMessage").innerHTML = ""; // مسح القديم
+            typeWriter();
+        }
+    }
+    </script>
 
 </body>
 </html>
